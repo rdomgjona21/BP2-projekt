@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Prijava ispita</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Prijava ispita (po roku)</h2>
+
+    <!-- FORMA ZA PRIJAVU -->
+    <form method="POST" class="row g-3 mb-4">
+
+        <!-- STUDENT -->
+        <div class="col-md-4">
+            <select name="student_id" class="form-select" required>
+                <option value="">-- Odaberi studenta --</option>
+                {% for s in studenti %}
+                    <option value="{{ s[0] }}">{{ s[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- ROK -->
+        <div class="col-md-6">
+            <select name="rok_id" class="form-select" required>
+                <option value="">-- Odaberi ispitni rok --</option>
+                {% for r in rokovi %}
+                    <option value="{{ r[0] }}">
+                        {{ r[1] }} – {{ r[2] }}
+                        | {{ r[3] }} u {{ r[4] }}
+                        | {{ r[5] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100">
+                Prijavi
+            </button>
+        </div>
+    </form>
+
+    <!-- ISPIS POSTOJEĆIH PRIJAVA -->
+    <table class="table table-bordered bg-white">
+        <thead style="background-color:#2E2E2E; color:#F3F1ED;">
+            <tr>
+                <th>Student</th>
+                <th>Kolegij</th>
+                <th>Tip ispita</th>
+                <th>Datum ispita</th>
+                <th>Datum prijave</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for p in prijave %}
+            <tr>
+                <td>{{ p[0] }}</td>
+                <td>{{ p[1] }}</td>
+                <td>{{ p[2] }}</td>
+                <td>{{ p[3] }}</td>
+                <td>{{ p[4] }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/" class="btn btn-secondary mt-3">Nazad</a>
+
+</div>
+
+</body>
+</html>

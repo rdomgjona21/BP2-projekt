@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Upis nastavnika na kolegij</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2>Upis nastavnika na kolegij</h2>
+
+    <!-- FORMA -->
+    <form method="POST" class="row g-2 mb-4">
+
+        <div class="col-md-4">
+            <select name="nastavnik_id" class="form-select" required>
+                <option value="">-- Odaberi nastavnika --</option>
+                {% for n in nastavnici %}
+                    <option value="{{ n[0] }}">{{ n[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <select name="kolegij_id" class="form-select" required>
+                <option value="">-- Odaberi kolegij --</option>
+                {% for k in kolegiji %}
+                    <option value="{{ k[0] }}">{{ k[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select name="uloga" class="form-select" required>
+                <option value="">-- Uloga --</option>
+                <option value="Nositelj">Nositelj</option>
+                <option value="Izvođač">Izvođač</option>
+                <option value="Asistent">Asistent</option>
+            </select>
+        </div>
+
+        <div class="col-md-1">
+            <button class="btn btn-primary w-100">Spremi</button>
+        </div>
+
+    </form>
+
+    <!-- TABLICA -->
+    <table class="table table-bordered bg-white">
+        <thead style="background-color:#2E2E2E; color:#F3F1ED;">
+            <tr>
+                <th>Nastavnik</th>
+                <th>Kolegij</th>
+                <th>Uloga</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for u in upisi %}
+            <tr>
+                <td>{{ u[0] }}</td>
+                <td>{{ u[1] }}</td>
+                <td>{{ u[2] }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/" class="btn btn-secondary mt-3">Nazad</a>
+</div>
+
+</body>
+</html>

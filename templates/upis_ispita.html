@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Upis ispita</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2>Upis ispita i roka</h2>
+
+    <!-- FORMA -->
+    <form method="POST" class="row g-2 mb-4">
+
+        <div class="col-md-4">
+            <select name="kolegij_id" class="form-select" required>
+                <option value="">-- Odaberi kolegij --</option>
+                {% for k in kolegiji %}
+                    <option value="{{ k[0] }}">{{ k[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select name="tip_ispita" class="form-select" required>
+                <option value="">-- Tip ispita --</option>
+                <option value="pismeni">Pismeni</option>
+                <option value="usmeni">Usmeni</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <input type="date" name="datum" class="form-control" required>
+        </div>
+
+        <div class="col-md-1">
+            <input type="time" name="vrijeme" class="form-control" required>
+        </div>
+
+        <div class="col-md-2">
+            <input type="text" name="zgrada" class="form-control" placeholder="Zgrada" required>
+        </div>
+
+        <div class="col-md-12">
+            <button class="btn btn-primary">Spremi ispit</button>
+            <a href="/" class="btn btn-secondary">Nazad</a>
+        </div>
+    </form>
+
+    <!-- ISPIS -->
+    <table class="table table-bordered bg-white">
+        <thead style="background-color:#2E2E2E; color:#F3F1ED;">
+            <tr>
+                <th>Kolegij</th>
+                <th>Tip</th>
+                <th>Datum</th>
+                <th>Vrijeme</th>
+                <th>Mjesto</th>
+                <th>Prijava do</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for i in ispiti %}
+            <tr>
+                <td>{{ i[0] }}</td>
+                <td>{{ i[1] }}</td>
+                <td>{{ i[2] }}</td>
+                <td>{{ i[3] }}</td>
+                <td>{{ i[4] }}</td>
+                <td>{{ i[5] }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

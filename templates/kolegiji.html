@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kolegiji</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Kolegiji</h2>
+
+    <!-- ========================= -->
+    <!-- DODAVANJE KOLEGIJA -->
+    <!-- ========================= -->
+    <form method="POST" action="/kolegij/dodaj" class="card p-4 mb-5 shadow-sm">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <input name="naziv_kolegija"
+                       class="form-control"
+                       placeholder="Naziv kolegija"
+                       required>
+            </div>
+
+            <div class="col-md-2">
+                <input name="ects"
+                       type="number"
+                       min="1"
+                       class="form-control"
+                       placeholder="ECTS"
+                       required>
+            </div>
+
+            <div class="col-md-4">
+                <select name="studij_id" class="form-select" required>
+                    <option value="">-- Odaberi studij --</option>
+                    {% for s in studiji %}
+                        <option value="{{ s[0] }}">{{ s[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-primary w-100">Dodaj kolegij</button>
+            </div>
+
+        </div>
+
+        <!-- PREUVJETI -->
+        <div class="mt-4">
+            <label class="form-label fw-bold">Preduvjeti</label>
+            <div class="row">
+
+                {% for pk in svi_kolegiji %}
+                    <div class="col-md-4">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   name="preduvjeti[]"
+                                   value="{{ pk[0] }}"
+                                   id="pred_{{ pk[0] }}">
+                            <label class="form-check-label" for="pred_{{ pk[0] }}">
+                                {{ pk[1] }}
+                            </label>
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </form>
+
+    <!-- ========================= -->
+    <!-- TABLICA KOLEGIJA -->
+    <!-- ========================= -->
+    <table class="table table-bordered bg-white">
+
+        <thead style="background-color:#2E2E2E; color:#F3F1ED;">
+            <tr>
+                <th>Naziv</th>
+                <th>ECTS</th>
+                <th>Studij</th>
+                <th>Preduvjeti</th>
+                <th>Akcije</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for k in kolegiji %}
+            <tr>
+
+                <!-- AŽURIRANJE -->
+                <form method="POST" action="/kolegij/{{ k[0] }}/azuriraj">
+                    <td>
+                        <input name="naziv_kolegija"
+                               value="{{ k[1] }}"
+                               class="form-control"
+                               required>
+                    </td>
+
+                    <td>
+                        <input name="ects"
+                               type="number"
+                               min="1"
+                               value="{{ k[2] }}"
+                               class="form-control"
+                               required>
+                    </td>
+
+                    <td>
+                        <select name="studij_id" class="form-select">
+                            {% for s in studiji %}
+                                <option value="{{ s[0] }}"
+                                    {% if s[1] == k[3] %}selected{% endif %}>
+                                    {{ s[1] }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </td>
+
+                  
+                <td>
+                <form method="POST" action="/kolegij/{{ k[0] }}/preduvjeti">
+
+                    <div class="row">
+                        {% for pk in svi_kolegiji %}
+                            {% if pk[0] != k[0] %}
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                            type="checkbox"
+                                            name="preduvjeti[]"
+                                            value="{{ pk[0] }}"
+                                            {% if k[0] in mapa_preduvjeta
+                                                and pk[0] in mapa_preduvjeta[k[0]] %}
+                                                checked
+                                            {% endif %}>
+                                    <label class="form-check-label">
+                                            {{ pk[1] }}
+                                     </label>
+                                </div>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+    <button class="btn btn-outline-primary btn-sm mt-2">
+        Spremi preduvjete
+    </button>
+
+</form>
+</td>
+
+                    <td class="d-flex gap-1">
+                        <button class="btn btn-warning btn-sm">
+                            Ažuriraj
+                        </button>
+                </form>
+
+                <!-- BRISANJE -->
+                <form method="POST" action="/kolegij/{{ k[0] }}/obrisi"
+                      onsubmit="return confirm('Sigurno obrisati kolegij?')">
+                        <button class="btn btn-danger btn-sm">
+                            Obriši
+                        </button>
+                </form>
+                    </td>
+
+            </tr>
+        {% endfor %}
+        </tbody>
+
+    </table>
+
+    <a href="/" class="btn btn-secondary mt-4">Nazad</a>
+
+</div>
+
+</body>
+</html>

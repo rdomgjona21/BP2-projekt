@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>FOImat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Apple-like styling -->
+    <style>
+        body {
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        h1 {
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #6e6e73;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+        }
+
+        .card-header {
+            background: transparent;
+            border-bottom: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding-bottom: 0;
+        }
+
+        .list-group-item {
+            border: none;
+            padding: 14px 0;
+            font-size: 1rem;
+        }
+
+        .list-group-item a {
+            text-decoration: none;
+            color: #0071e3;
+            font-weight: 500;
+        }
+
+        .list-group-item a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <!-- NASLOV -->
+    <div class="mb-5">
+        <h1>FOImat</h1>
+    </div>
+
+    <!-- JEDNOSTAVNE FORME -->
+    <div class="card section">
+        <div class="card-body">
+            <div class="card-header">Jednostavne forme</div>
+
+            <ul class="list-group mt-3">
+                <li class="list-group-item">
+                    <a href="/studenti">Studenti</a>
+                </li>
+                <li class="list-group-item">
+                    <a href="/nastavnici">Nastavnici</a>
+                </li>
+                <li class="list-group-item">
+                    <a href="/studiji">Studiji</a>
+                </li>
+                <li class="list-group-item">
+                    <a href="/kolegiji">Kolegiji</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SLOŽENE FORME -->
+    <div class="card section">
+        <div class="card-body">
+            <div class="card-header">Složene forme</div>
+
+            <ul class="list-group mt-3">
+                 <li class="list-group-item">
+                    <a href="/upis-ispita">Upis ispita</a>
+                </li>
+                <li class="list-group-item">
+                    <a href="/upis-studenta">Upis studenata na studij</a>
+                </li>
+                <li class="list-group-item">
+                    <a href="/upis-kolegija">Upis studenata na kolegij</a>
+                </li>
+                <li class="list-group-item">
+                    <a href="/upis-nastavnika">Upis nastavnika na kolegij</a>
+                </li>
+                <li class="list-group-item">
+                    <a href="/prijava-ispita">Prijava ispita</a>
+                </li>
+                <li class="list-group-item">
+                    <a href="/izlazak-na-ispit">Izlazak na ispit</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

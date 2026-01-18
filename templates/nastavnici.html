@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Nastavnici</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Nastavnici</h2>
+
+    <!-- ================= DODAVANJE ================= -->
+    <form method="POST" action="/nastavnik/dodaj" class="row g-2 mb-4">
+
+        <div class="col-md-5">
+            <input type="text"
+                   name="ime"
+                   class="form-control"
+                   placeholder="Ime i prezime"
+                   required>
+        </div>
+
+        <div class="col-md-4">
+            <select name="titula" class="form-select" required>
+                <option value="">-- Odaberi titulu --</option>
+                <option value="prof. dr. sc.">prof. dr. sc.</option>
+                <option value="izv. prof. dr. sc.">izv. prof. dr. sc.</option>
+                <option value="doc. dr. sc.">doc. dr. sc.</option>
+                <option value="dr. sc.">dr. sc.</option>
+                <option value="mag. inf.">mag. inf.</option>
+                <option value="mag. oec.">mag. oec.</option>
+                <option value="asistent">asistent</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100">
+                Dodaj nastavnika
+            </button>
+        </div>
+
+    </form>
+
+    <!-- ================= POPIS + AŽURIRANJE ================= -->
+    <table class="table table-bordered bg-white">
+        <thead style="background-color:#2E2E2E; color:#F3F1ED;">
+            <tr>
+                <th>Ime i prezime</th>
+                <th>Titula</th>
+                <th>Akcije</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for n in nastavnici %}
+            <tr>
+                <!-- AŽURIRANJE -->
+                <form method="POST" action="/nastavnik/{{ n[0] }}/azuriraj">
+                    <td>
+                        <input name="ime"
+                               value="{{ n[1] }}"
+                               class="form-control"
+                               required>
+                    </td>
+
+                    <td>
+                        <select name="titula" class="form-select" required>
+                            <option value="prof. dr. sc." {% if n[2] == 'prof. dr. sc.' %}selected{% endif %}>prof. dr. sc.</option>
+                            <option value="izv. prof. dr. sc." {% if n[2] == 'izv. prof. dr. sc.' %}selected{% endif %}>izv. prof. dr. sc.</option>
+                            <option value="doc. dr. sc." {% if n[2] == 'doc. dr. sc.' %}selected{% endif %}>doc. dr. sc.</option>
+                            <option value="dr. sc." {% if n[2] == 'dr. sc.' %}selected{% endif %}>dr. sc.</option>
+                            <option value="mag. inf." {% if n[2] == 'mag. inf.' %}selected{% endif %}>mag. inf.</option>
+                            <option value="mag. oec." {% if n[2] == 'mag. oec.' %}selected{% endif %}>mag. oec.</option>
+                            <option value="asistent" {% if n[2] == 'asistent' %}selected{% endif %}>asistent</option>
+                        </select>
+                    </td>
+
+                    <td class="d-flex gap-1">
+                        <button class="btn btn-warning btn-sm">
+                            Ažuriraj
+                        </button>
+                </form>
+
+                <!-- BRISANJE -->
+                <form method="POST"
+                      action="/nastavnik/{{ n[0] }}/obrisi"
+                      onsubmit="return confirm('Sigurno obrisati nastavnika?')">
+                        <button class="btn btn-danger btn-sm">
+                            Obriši
+                        </button>
+                </form>
+                    </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/" class="btn btn-secondary mt-3">Nazad</a>
+
+</div>
+
+</body>
+</html>

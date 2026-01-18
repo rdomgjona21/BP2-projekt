@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Studiji</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2>Studiji</h2>
+
+    <!-- FORMA ZA DODAVANJE -->
+    <form method="POST" action="/studij/dodaj" class="row g-2 mb-4">
+        <div class="col-md-5">
+            <input type="text"
+                   name="naziv_studija"
+                   class="form-control"
+                   placeholder="Naziv studija"
+                   required>
+        </div>
+
+        <div class="col-md-4">
+            <select name="razina" class="form-select" required>
+                <option value="">-- Razina --</option>
+                <option value="preddiplomski">Preddiplomski</option>
+                <option value="diplomski">Diplomski</option>
+                <option value="poslijediplomski">Poslijediplomski</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100">
+                Dodaj studij
+            </button>
+        </div>
+    </form>
+
+    <!-- TABLICA -->
+    <table class="table table-bordered bg-white">
+    <thead style="background-color:#2E2E2E; color:#F3F1ED;">
+        <tr>
+            <th>Naziv studija</th>
+            <th>Razina</th>
+            <th>Akcije</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for s in studiji %}
+        <tr>
+            <form method="POST" action="/studij/{{ s[0] }}/azuriraj">
+                <td>
+                    <input type="text"
+                           name="naziv_studija"
+                           value="{{ s[1] }}"
+                           class="form-control"
+                           required>
+                </td>
+
+                <td>
+                    <select name="razina" class="form-select" required>
+                        <option value="preddiplomski" {% if s[2]=='preddiplomski' %}selected{% endif %}>
+                            Preddiplomski
+                        </option>
+                        <option value="diplomski" {% if s[2]=='diplomski' %}selected{% endif %}>
+                            Diplomski
+                        </option>
+                        <option value="poslijediplomski" {% if s[2]=='poslijediplomski' %}selected{% endif %}>
+                            Poslijediplomski
+                        </option>
+                    </select>
+                </td>
+
+                <td class="d-flex gap-1">
+                    <button class="btn btn-warning btn-sm">
+                        Ažuriraj
+                    </button>
+            </form>
+
+            <form method="POST" action="/studij/{{ s[0] }}/obrisi">
+                <button class="btn btn-danger btn-sm">
+                    Obriši
+                </button>
+            </form>
+                </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+    <a href="/" class="btn btn-secondary mt-3">Nazad</a>
+</div>
+
+</body>
+</html>
